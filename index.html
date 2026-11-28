@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM Graphic Services — QR Live Event Photo Gallery · Tarlac City</title>
+<meta name="description" content="Guests scan a QR code, upload photos from their phone, and the pictures appear in a live gallery on screen. No app to install, and you approve every photo. Tarlac City, Philippines.">
+<meta name="theme-color" content="#07070a">
+
+<!-- Open Graph / Facebook link preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AM Graphic Services">
+<meta property="og:title" content="Your guests scan. Your memories appear. Live.">
+<meta property="og:description" content="A QR code on every table. Guests upload from their phone, photos appear in an elegant live gallery. No app. You approve every photo. Tarlac City.">
+<meta property="og:image" content="OG_IMAGE_URL_PLACEHOLDER">
+<meta property="og:url" content="SITE_URL_PLACEHOLDER">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%239BF56B'/%3E%3Cstop offset='1' stop-color='%235BC8F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2307070a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial Narrow,Arial' font-size='13' font-weight='bold' fill='%2307070a'%3EAM%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!--
+  =====================================================================
+  PLACEHOLDERS — fill these in (search for the word PLACEHOLDER)
+  =====================================================================
+  1. Links: edit the CONFIG object at the bottom of this file.
+       messenger  -> your Facebook Messenger link, e.g. https://m.me/yourpage
+       facebook   -> your Facebook page URL
+       demo       -> the live demo gallery URL
+     Until you fill them in, those buttons scroll to the contact section
+     instead of opening a broken page.
+  2. og:image   -> upload a 1200x630 JPG/PNG, then paste its full https URL
+  3. og:url     -> your published address, e.g. https://amgraphic.example/
+  4. Prices in the Packages section: replace "₱ —" with real amounts.
+  5. Logo: a placeholder "AM" mark is drawn in CSS. To use your logo,
+     put it at assets/logo.png and replace the <span class="brand-mark">
+     and <span class="poster-mark"> elements with <img> tags.
+  =====================================================================
+-->
+
+<script>
+  /* Decides whether motion is allowed BEFORE the page paints, so nothing
+     flashes. Default follows the visitor's system setting. */
+  (function () {
+    var root = document.documentElement;
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    root.dataset.motion = mq.matches ? 'off' : 'on';
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function (e) {
+        if (!root.dataset.userChoseMotion) root.dataset.motion = e.matches ? 'off' : 'on';
+      });
+    }
+  })();
+</script>
+
+<style>
+/* =====================================================================
+   1. Design tokens
+   ===================================================================== */
+:root {
+  --ink:        #07070a;
+  --ink-2:      #0b0c10;
+  --ink-3:      #121419;
+  --lime:       #9bf56b;
+  --sky:        #5bc8f0;
+  --text:       #eceef1;
+  --muted:      #a4a9b2;
+  --line:       rgba(255, 255, 255, 0.13);
+  --line-soft:  rgba(255, 255, 255, 0.08);
+
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, system-ui, sans-serif;
+  --font-body: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  --wrap: 68rem;
+  --radius: 4px;
+  --accent: linear-gradient(100deg, var(--lime), var(--sky));
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* =====================================================================
+   2. Base
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: #3a3f47 #0a0b0e;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0.002em;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.012em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.75rem, 1.2rem + 6.4vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.5rem); }
+h3 { font-size: clamp(1.15rem, 1rem + 0.9vw, 1.45rem); letter-spacing: 0.02em; }
+
+p { margin: 0 0 1rem; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--lime); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #b8f894; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+strong { font-weight: 600; color: #fff; }
+
+::selection { background: var(--lime); color: #07120a; }
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  background: var(--lime);
+  color: #07120a;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0; color: #07120a; }
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+}
+
+/* =====================================================================
+   3. Buttons + chips
+   ===================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 3rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+.btn-primary {
+  background: var(--lime);
+  color: #06120a;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #b1f78a; color: #06120a; }
+.btn-outline {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: var(--text);
+  background: transparent;
+}
+.btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+.btn-sm {
+  min-block-size: 2.5rem;
+  padding: 0.6rem 1.05rem;
+  font-size: 0.82rem;
+}
+
+/* =====================================================================
+   4. Header
+   ===================================================================== */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(7, 7, 10, 0.78);
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.head-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 3.75rem;
+  padding-block: 0.6rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand:hover { color: var(--text); }
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #06120a;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-indent: 0.04em;
+}
+.brand-text { min-width: 0; display: grid; line-height: 1.25; }
+.brand-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-meta {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav { display: none; }
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+.motion-btn {
+  display: none; /* only shown once the script runs, so it is never a dead button */
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.5rem;
+  min-inline-size: 2.5rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+html[data-motion] .motion-btn { display: inline-flex; }
+.motion-btn:hover { border-color: rgba(255, 255, 255, 0.34); color: var(--text); }
+.motion-dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.motion-text { display: none; }
+
+@media (min-width: 30rem) {
+  .brand-name { font-size: 0.9rem; }
+  .motion-text { display: inline; }
+  .motion-btn { padding: 0 0.8rem; }
+}
+@media (min-width: 60rem) {
+  .head-inner { min-block-size: 4.5rem; }
+  .brand-mark { width: 2.25rem; height: 2.25rem; font-size: 1.05rem; }
+  .brand-name { font-size: 0.95rem; }
+  .brand-meta { display: block; }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  .nav a {
+    position: relative;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    padding-block: 0.35rem;
+    transition: color 0.2s ease;
+  }
+  .nav a:hover { color: var(--text); }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    block-size: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav a:hover::after { transform: scaleX(1); }
+  .head-actions { margin-inline-start: 0; }
+}
+
+/* =====================================================================
+   5. Hero
+   ===================================================================== */
+.hero {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  block-size: 38rem;
+  background:
+    radial-gradient(52% 62% at 78% 22%, rgba(155, 245, 107, 0.14), transparent 70%),
+    radial-gradient(46% 56% at 12% 8%, rgba(91, 200, 240, 0.12), transparent 72%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 4rem);
+  align-items: center;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.eyebrow::before {
+  content: "";
+  inline-size: 1.6rem;
+  block-size: 1px;
+  background: var(--lime);
+}
+.hero h1 { margin-bottom: 1.15rem; }
+.grad {
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .grad { color: var(--lime); }
+}
+.hero-sub {
+  max-width: 44ch;
+  color: #cfd3d9;
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+.hero-sub-ph {
+  max-width: 44ch;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.85rem;
+}
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.hero-trust li { display: flex; align-items: center; gap: 0.45rem; }
+.hero-trust li::before {
+  content: "";
+  inline-size: 0.32rem;
+  block-size: 0.32rem;
+  border-radius: 50%;
+  background: var(--sky);
+}
+
+/* Poster mock */
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 4% 6%;
+  z-index: -1;
+  background:
+    radial-gradient(55% 55% at 62% 34%, rgba(155, 245, 107, 0.22), transparent 72%),
+    radial-gradient(50% 50% at 34% 70%, rgba(91, 200, 240, 0.2), transparent 72%);
+  filter: blur(42px);
+}
+.side-label { display: none; }
+.poster {
+  position: relative;
+  width: min(100%, 22rem);
+  margin: 0;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background:
+    linear-gradient(172deg, #15171e 0%, #0b0c11 58%, #0a0b0f 100%);
+  display: grid;
+  gap: clamp(0.9rem, 3vw, 1.25rem);
+}
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--grain);
+  opacity: 0.06;
+  pointer-events: none;
+}
+.poster-top { display: flex; align-items: center; gap: 0.55rem; }
+.poster-mark {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #06120a;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+}
+.poster-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.poster-qr {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  background: #f7f8f4;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.poster-qr img { width: 100%; height: 100%; object-fit: contain; }
+.corner {
+  position: absolute;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border: 2px solid var(--lime);
+  border-radius: 1px;
+}
+.corner.tl { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+.corner.tr { top: 6px; right: 6px; border-left: 0; border-bottom: 0; }
+.corner.bl { bottom: 6px; left: 6px; border-right: 0; border-top: 0; }
+.corner.br { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+.scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    rgba(155, 245, 107, 0.85) 49%,
+    rgba(91, 200, 240, 0.85) 51%,
+    transparent 55%
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+.poster-bottom { display: grid; gap: 0.15rem; }
+.poster-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.poster-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.poster-note { margin: 0; font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+/* Small gallery card peeking from behind the poster */
+.behind-card {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.35rem;
+  z-index: -1;
+  display: none;
+  width: 7.5rem;
+  padding: 0.4rem;
+  gap: 0.3rem;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #0d0f14;
+  rotate: 4deg;
+}
+.behind-card span {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+.behind-card .mini-a { background: linear-gradient(150deg, #e8c7a0, #7a5240); }
+.behind-card .mini-b { background: linear-gradient(150deg, #9fb8c8, #33474f); }
+.behind-card .mini-c { background: linear-gradient(150deg, #c8d9a6, #4f6440); grid-column: span 2; aspect-ratio: 2 / 1; }
+
+@media (min-width: 26rem) {
+  .behind-card { display: grid; }
+}
+
+@media (min-width: 56rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+  .hero-visual { padding-left: 2.5rem; }
+  .poster { width: min(100%, 23rem); }
+  .behind-card { right: 0.5rem; top: -1.25rem; width: 8.5rem; }
+  .side-label {
+    display: block;
+    position: absolute;
+    left: -0.5rem;
+    top: 50%;
+    translate: 0 -50%;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.32);
+  }
+}
+
+/* =====================================================================
+   6. Spec strip
+   ===================================================================== */
+.spec-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.spec-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.spec-list li {
+  padding: 1.05rem 1rem 1.05rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.spec-list li:nth-child(-n + 2) { border-top: 0; }
+.spec-list li:nth-child(even) {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-soft);
+}
+.spec-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.spec-v { font-size: 0.9rem; font-weight: 500; }
+@media (min-width: 52rem) {
+  .spec-list { grid-template-columns: repeat(4, 1fr); }
+  .spec-list li { border-top: 0; padding: 1.5rem 1.5rem 1.5rem 0; }
+  .spec-list li + li { padding-left: 1.5rem; border-left: 1px solid var(--line-soft); }
+  .spec-list li:last-child { padding-right: 0; }
+}
+
+/* =====================================================================
+   7. Sections
+   ===================================================================== */
+.section {
+  padding-block: clamp(3.25rem, 6.5vw, 5.5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 4.75rem;
+}
+.section:first-of-type { border-top: 0; }
+.sec-head {
+  display: grid;
+  gap: 0.9rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.sec-index {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sec-index::before {
+  content: "";
+  inline-size: 1.5rem;
+  block-size: 1px;
+  background: var(--accent);
+}
+.lede {
+  max-width: 54ch;
+  color: #c3c7ce;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+@media (min-width: 56rem) {
+  .sec-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+  }
+  .sec-head .sec-index { grid-column: 1 / -1; }
+  .lede { align-self: end; padding-bottom: 0.35rem; }
+}
+
+/* =====================================================================
+   8. How it works
+   ===================================================================== */
+.steps { display: grid; gap: 0; }
+.step {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.step:first-child { border-top: 0; padding-top: 0; }
+.step-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+.step-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 2rem + 3vw, 4.25rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34);
+}
+.step-icon { color: var(--lime); flex: none; }
+.step h3 { margin-bottom: 0.5rem; }
+.step p { color: var(--muted); font-size: 0.94rem; max-width: 40ch; }
+@media (min-width: 52rem) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .step {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 2rem;
+  }
+  .step:first-child { border-left: 0; padding-inline-start: 0; }
+  .step:last-child { padding-inline-end: 0; }
+}
+
+/* =====================================================================
+   9. Demo + host card
+   ===================================================================== */
+.demo-layout { display: grid; gap: 2rem; }
+@media (min-width: 60rem) {
+  .demo-layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 40rem) {
+  .wall { gap: 0.7rem; }
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  block-size: 45%;
+  background: linear-gradient(to top, rgba(6, 8, 10, 0.66), transparent);
+  pointer-events: none;
+}
+.t1 { background: linear-gradient(160deg, #d9b48f, #7a5c4a 58%, #2a2320); }
+.t2 { background: linear-gradient(160deg, #a7bfcd, #4a5f6e 58%, #1b232a); }
+.t3 { background: linear-gradient(160deg, #e8c7a0, #b07f5e 55%, #3a2a20); }
+.t4 { background: linear-gradient(160deg, #c8d9a6, #6e8a56 55%, #25301f); }
+.t5 { background: linear-gradient(160deg, #c2b3d6, #6f5c8a 55%, #241d30); }
+.t6 { background: linear-gradient(160deg, #f0d0c0, #c08a72 55%, #3a2620); }
+.t7 { background: linear-gradient(160deg, #a8c8c4, #4f7570 55%, #1c2a28); }
+.t8 { background: linear-gradient(160deg, #e6d6a8, #a8946a 55%, #332e22); }
+.t9 { background: linear-gradient(160deg, #b9c6d0, #5c6b78 55%, #1e252b); }
+
+.tile-label {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.3rem;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+}
+.tile-tag {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 1;
+  padding: 0.1rem 0.28rem;
+  border-radius: 2px;
+  background: rgba(6, 8, 10, 0.5);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tile.is-hidden {
+  opacity: 0.2;
+  filter: grayscale(1) blur(1.5px);
+}
+.wall-caption {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.35rem;
+}
+.demo-note {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  max-width: 30ch;
+  line-height: 1.6;
+}
+
+.host-card {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #101218, #0b0c10);
+}
+.host-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.host-kicker .dot {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.host-card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+.host-row {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+}
+.host-row:last-of-type { border-bottom: 1px solid var(--line-soft); }
+.thumb {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: 2px;
+  border: 1px solid var(--line-soft);
+}
+.host-meta { display: grid; min-width: 0; line-height: 1.3; }
+.host-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.host-time {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.chips { display: flex; gap: 0.3rem; }
+.chip {
+  min-block-size: 2.25rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover { border-color: rgba(255, 255, 255, 0.32); color: var(--text); }
+.chip[aria-pressed="true"] {
+  background: rgba(155, 245, 107, 0.14);
+  border-color: rgba(155, 245, 107, 0.5);
+  color: var(--lime);
+}
+.chip[data-action="hide"][aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-align: start;
+  cursor: pointer;
+}
+.switch-track {
+  flex: none;
+  inline-size: 2.15rem;
+  block-size: 1.25rem;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease;
+}
+.switch-knob {
+  display: block;
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border-radius: 50%;
+  background: #d6d9de;
+  transition: translate 0.2s ease, background-color 0.2s ease;
+}
+.switch[aria-checked="true"] .switch-track { background: rgba(155, 245, 107, 0.5); }
+.switch[aria-checked="true"] .switch-knob { translate: 0.9rem 0; background: #06120a; }
+.host-note {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+/* =====================================================================
+   10. Packages
+   ===================================================================== */
+.plans {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.plan {
+  position: relative;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.plan:first-child { border-top: 0; }
+.plan-name {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--text);
+}
+.plan-price small {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.plan-sum {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-bottom: 1.1rem;
+}
+.plan ul { display: grid; gap: 0.55rem; }
+.plan li {
+  display: grid;
+  grid-template-columns: 0.85rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #d3d7dd;
+}
+.plan li::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.28rem;
+  margin-top: 0.45rem;
+  border-left: 1.5px solid var(--lime);
+  border-bottom: 1.5px solid var(--lime);
+  rotate: -45deg;
+}
+.plan-plus li::before { border-color: var(--sky); }
+.plan-premium li::before { border-color: #cfd3d9; }
+.plan.is-featured { background: linear-gradient(180deg, rgba(155, 245, 107, 0.07), transparent 55%); }
+.plan.is-featured::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: 2px;
+  background: var(--accent);
+}
+.plan-tag {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid rgba(155, 245, 107, 0.45);
+  border-radius: 2px;
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.plans-note {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+@media (min-width: 56rem) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .plan {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 2rem 1.75rem;
+  }
+  .plan:first-child { border-left: 0; padding-inline-start: 0; }
+  .plan:last-child { padding-inline-end: 0; }
+  .plan.is-featured { padding-top: 1.5rem; }
+}
+
+/* =====================================================================
+   11. Perfect for
+   ===================================================================== */
+.events { display: grid; border-top: 1px solid var(--line); }
+.event {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.event h3 {
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.event h3 span {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.event p { color: var(--muted); font-size: 0.88rem; max-width: 52ch; }
+.event--quiet h3 { color: #dfe2e6; }
+.event--quiet p { font-style: italic; }
+@media (min-width: 56rem) {
+  .events { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+}
+
+/* =====================================================================
+   12. Promise
+   ===================================================================== */
+.promise-note {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--lime);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--ink-2);
+  margin-bottom: 2rem;
+  max-width: 60ch;
+}
+.promise-note p { font-size: 0.95rem; color: #d6dae0; }
+.promise-note strong { color: #fff; }
+.promise-list { display: grid; gap: 0; }
+.promise-item {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  gap: 0.9rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--line-soft);
+}
+.promise-list > .promise-item:first-child { border-top: 1px solid var(--line); }
+.promise-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--lime);
+  padding-top: 0.2rem;
+}
+.promise-item dd { margin: 0; }
+.promise-item b {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 0.15rem;
+}
+.promise-item p { color: var(--muted); font-size: 0.85rem; }
+@media (min-width: 56rem) {
+  .promise-list { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+}
+
+/* =====================================================================
+   13. FAQ
+   ===================================================================== */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line-soft); }
+.faq summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #fff;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--lime);
+}
+.faq details[open] summary::after { content: "\2013"; }
+.faq .answer {
+  padding: 0 0 1.25rem;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.faq .answer strong { color: #dfe3e8; }
+
+/* =====================================================================
+   14. Closing CTA + footer
+   ===================================================================== */
+.closing {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background:
+    radial-gradient(60% 120% at 85% 0%, rgba(155, 245, 107, 0.1), transparent 70%),
+    radial-gradient(50% 100% at 5% 100%, rgba(91, 200, 240, 0.09), transparent 70%);
+}
+.closing-grid { display: grid; gap: 1.75rem; }
+.closing h2 { max-width: 18ch; }
+.closing p { color: #c8ccd3; max-width: 46ch; }
+.closing-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+.closing .muted-line {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.35rem;
+}
+@media (min-width: 56rem) {
+  .closing-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; }
+  .closing-actions { justify-content: flex-end; }
+}
+
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding-block: 2.5rem 2rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.foot-grid { display: grid; gap: 2rem; }
+.foot-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
+.foot-brand .brand-mark { width: 2.25rem; height: 2.25rem; font-size: 1rem; }
+.foot-name { color: #fff; font-weight: 500; font-size: 0.9rem; }
+.foot-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.foot-col h3 {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+  font-weight: 400;
+}
+.foot-col ul { display: grid; gap: 0.45rem; }
+.foot-col a { color: #d5d9df; text-decoration: none; }
+.foot-col a:hover { color: var(--lime); text-decoration: underline; }
+.foot-legal {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+  display: grid;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.42);
+}
+@media (min-width: 48rem) {
+  .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+  .foot-legal { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+/* =====================================================================
+   15. Motion — everything here is opt-in and pauses on demand
+   ===================================================================== */
+@keyframes sweep {
+  from { translate: 0 -100%; }
+  to   { translate: 0 100%; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; scale: 1; }
+  50%      { opacity: 0.35; scale: 0.8; }
+}
+@keyframes settle {
+  from { opacity: 0.15; scale: 0.94; }
+  to   { opacity: 1; scale: 1; }
+}
+
+html[data-motion="on"] .scan {
+  animation: sweep 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+html[data-motion="on"] .host-kicker .dot,
+html[data-motion="on"] .hero-trust li::before {
+  animation: pulse-dot 3s ease-in-out infinite;
+}
+html[data-motion="on"] .behind-card span {
+  animation: settle 5.4s ease-in-out infinite alternate;
+}
+html[data-motion="on"] .behind-card span:nth-child(2) { animation-delay: 0.5s; }
+html[data-motion="on"] .behind-card span:nth-child(3) { animation-delay: 1s; }
+
+/* Demo wall: photos "arrive" one by one when the wall scrolls into view */
+html[data-motion="on"] .wall:not(.is-live) .tile {
+  opacity: 0;
+  translate: 0 0.9rem;
+  scale: 0.97;
+}
+html[data-motion="on"] .wall .tile {
+  transition: opacity 0.55s ease, translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              scale 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+
+/* Scroll reveals: compositor-only, and only where the browser supports them */
+@supports (animation-timeline: view()) {
+  @keyframes rise {
+    from { opacity: 0.001; translate: 0 1.5rem; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+  html[data-motion="on"] .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 26%;
+  }
+}
+
+/* The pause button freezes every animation but keeps the final state visible */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-play-state: paused !important;
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="AM Graphic Services, back to top">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <span class="brand-text">
+        <span class="brand-name">AM Graphic Services</span>
+        <span class="brand-meta">Tarlac City · PH</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#demo">Live demo</a>
+      <a href="#packages">Packages</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="motion-btn" type="button" id="motionToggle" aria-label="Pause motion">
+        <span class="motion-dot" aria-hidden="true"></span>
+        <span class="motion-text">Pause motion</span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="#contact" data-link="messenger">Message us</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">QR live gallery · Tarlac City</p>
+        <h1>Your guests scan.<br>Your memories <span class="grad">appear.</span><br>Live.</h1>
+        <p class="hero-sub">
+          One QR code on every table, and every photo your guests take lands in a single
+          gallery on the big screen. No app, no sign-up, no waiting weeks for someone
+          to send you the pictures.
+        </p>
+        <p class="hero-sub-ph">Walang app na i-download. Kuha lang ng litrato, live agad.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact" data-link="messenger">
+            Message us on Messenger
+          </a>
+          <a class="btn btn-outline" href="#demo">See the live demo</a>
+        </div>
+
+        <ul class="hero-trust">
+          <li>No app to install</li>
+          <li>Works on mobile data</li>
+          <li>You approve every photo</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <span class="side-label" aria-hidden="true">Product 01 — QR live gallery</span>
+
+        <div class="behind-card" aria-hidden="true">
+          <span class="mini-a"></span>
+          <span class="mini-b"></span>
+          <span class="mini-c"></span>
+        </div>
+
+        <figure class="poster">
+          <div class="poster-top">
+            <span class="poster-mark" aria-hidden="true">AM</span>
+            <span class="poster-label">AM Graphic Services</span>
+          </div>
+
+          <div class="poster-qr">
+            <img src="assets/qr-pattern.svg" width="500" height="500"
+                 alt="Poster mock-up: a QR code guests point their phone camera at.">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <span class="scan" aria-hidden="true"></span>
+          </div>
+
+          <div class="poster-bottom">
+            <p class="poster-kicker">Scan · Upload · Live</p>
+            <p class="poster-title">Scan me</p>
+            <p class="poster-note">Your photos appear on screen in seconds.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPEC STRIP ================= -->
+  <div class="spec-strip">
+    <ul class="wrap spec-list">
+      <li>
+        <span class="spec-k">Setup</span>
+        <span class="spec-v">A printed QR poster</span>
+      </li>
+      <li>
+        <span class="spec-k">Guest app</span>
+        <span class="spec-v">None needed</span>
+      </li>
+      <li>
+        <span class="spec-k">Moderation</span>
+        <span class="spec-v">Approved by you</span>
+      </li>
+      <li>
+        <span class="spec-k">Gallery life</span>
+        <span class="spec-v">12 months</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">02 / How it works</p>
+        <h2 class="reveal">Three steps. No instructions to remember.</h2>
+        <p class="lede">
+          If a guest can take a photo, they can use this. We handle the printing,
+          the hosting, and the part where everything shows up on screen.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">01</span>
+            <svg class="step-icon" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 8V4h4M21 8V4h-4M3 16v4h4M21 16v4h-4"/>
+              <path d="M7 12h10"/>
+            </svg>
+          </div>
+          <h3>Scan the QR</h3>
+          <p>
+            Each table gets a printed QR poster. Guests open the phone camera, point it at
+            the code, tap the link. That is the whole instruction.
+          </p>
+        </article>
+
+        <article class="step reveal">
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">02</span>
+            <svg class="step-icon" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/>
+              <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>
+            </svg>
+          </div>
+          <h3>Upload photos</h3>
+          <p>
+            They pick from the camera roll and tap send. The page shrinks each photo first,
+            so it still works on mobile data in a crowded venue.
+          </p>
+        </article>
+
+        <article class="step reveal">
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">03</span>
+            <svg class="step-icon" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="12" rx="1.5"/>
+              <path d="M9 21h6M12 17v4"/>
+              <path d="m10 9 2.5 2.5L16 8"/>
+            </svg>
+          </div>
+          <h3>Watch them appear live</h3>
+          <p>
+            Approved photos slide into the gallery in seconds. People see themselves on the
+            screen while the party is still going, not a month later.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIVE DEMO ================= -->
+  <section class="section" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">03 / Live demo</p>
+        <h2 class="reveal">This is what your guests will see.</h2>
+        <p class="lede">
+          The same layout we put on a TV or projector at the venue: big tiles, quiet
+          animation, no clutter. Pictures arrive as people send them.
+        </p>
+      </div>
+
+      <div class="demo-layout">
+        <div>
+          <div class="wall" id="wall" role="list" aria-label="Sample live gallery">
+            <div class="tile t1" role="listitem" style="--i:0" data-tile="0">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:42 PM</span>
+            </div>
+            <div class="tile t2" role="listitem" style="--i:1" data-tile="1">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:44 PM</span>
+            </div>
+            <div class="tile t3" role="listitem" style="--i:2" data-tile="2">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:45 PM</span>
+            </div>
+            <div class="tile t4" role="listitem" style="--i:3">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:47 PM</span>
+            </div>
+            <div class="tile t5" role="listitem" style="--i:4">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:48 PM</span>
+            </div>
+            <div class="tile t6" role="listitem" style="--i:5">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:51 PM</span>
+            </div>
+            <div class="tile t7" role="listitem" style="--i:6">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:53 PM</span>
+            </div>
+            <div class="tile t8" role="listitem" style="--i:7">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:55 PM</span>
+            </div>
+            <div class="tile t9" role="listitem" style="--i:8">
+              <span class="tile-tag">Sample</span><span class="tile-label">10:58 PM</span>
+            </div>
+          </div>
+
+          <p class="wall-caption">
+            Colour blocks stand in for real photos until we shoot your first event.
+            Nothing here is a stock photo pretending to be a wedding.
+          </p>
+
+          <div class="demo-actions">
+            <a class="btn btn-outline" href="#contact" data-link="demo">Try the live demo</a>
+            <span class="demo-note">
+              Opens in a new tab once the demo gallery is online. Until then, message us
+              and we will send the link.
+            </span>
+          </div>
+
+          <noscript>
+            <p class="wall-caption">
+              The approve/hide demo below needs JavaScript. Everything else on this page
+              works without it.
+            </p>
+          </noscript>
+        </div>
+
+        <aside class="host-card" aria-labelledby="host-title">
+          <p class="host-kicker"><span class="dot" aria-hidden="true"></span>Host controls</p>
+          <h3 id="host-title">You decide what appears.</h3>
+
+          <div class="host-rows">
+            <div class="host-row">
+              <span class="thumb t1" aria-hidden="true"></span>
+              <span class="host-meta">
+                <span class="host-name">Ana</span>
+                <span class="host-time">10:42 PM</span>
+              </span>
+              <span class="chips">
+                <button class="chip" type="button" data-action="show" data-row="0" aria-pressed="true">Approve</button>
+                <button class="chip" type="button" data-action="hide" data-row="0" aria-pressed="false">Hide</button>
+              </span>
+            </div>
+
+            <div class="host-row">
+              <span class="thumb t4" aria-hidden="true"></span>
+              <span class="host-meta">
+                <span class="host-name">Table 6</span>
+                <span class="host-time">10:47 PM</span>
+              </span>
+              <span class="chips">
+                <button class="chip" type="button" data-action="show" data-row="1" aria-pressed="true">Approve</button>
+                <button class="chip" type="button" data-action="hide" data-row="1" aria-pressed="false">Hide</button>
+              </span>
+            </div>
+
+            <div class="host-row">
+              <span class="thumb t7" aria-hidden="true"></span>
+              <span class="host-meta">
+                <span class="host-name">Guest</span>
+                <span class="host-time">10:53 PM</span>
+              </span>
+              <span class="chips">
+                <button class="chip" type="button" data-action="show" data-row="2" aria-pressed="true">Approve</button>
+                <button class="chip" type="button" data-action="hide" data-row="2" aria-pressed="false">Hide</button>
+              </span>
+            </div>
+          </div>
+
+          <button class="switch" type="button" role="switch" aria-checked="false" id="autoShow">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span>Auto-show new uploads</span>
+          </button>
+
+          <p class="host-note" id="autoNote">
+            Off. Every photo waits for your approval before it reaches the screen.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PACKAGES ================= -->
+  <section class="section" id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">04 / Packages</p>
+        <h2 class="reveal">Pick how far you want to go.</h2>
+        <p class="lede">
+          Every package includes moderation and a gallery that stays online for twelve
+          months. Prices below are being finalised for Tarlac rates.
+        </p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3 class="plan-name">Basic</h3>
+          <p class="plan-price">&#8369; &mdash; <small>to be confirmed</small></p>
+          <p class="plan-sum">The gallery, done properly.</p>
+          <ul>
+            <li>Printed QR poster (one per table)</li>
+            <li>Live gallery for 12 months</li>
+            <li>ZIP download of every approved photo</li>
+            <li>Approve / hide moderation built in</li>
+          </ul>
+        </article>
+
+        <article class="plan is-featured">
+          <span class="plan-tag">Most complete for weddings</span>
+          <h3 class="plan-name">Plus</h3>
+          <p class="plan-price">&#8369; &mdash; <small>to be confirmed</small></p>
+          <p class="plan-sum">Everything in Basic, plus the pretty parts.</p>
+          <ul>
+            <li>Animated online invitation page</li>
+            <li>Host dashboard on your phone</li>
+            <li>Custom cover, fonts and colours</li>
+            <li>Everything in Basic</li>
+          </ul>
+        </article>
+
+        <article class="plan">
+          <h3 class="plan-name">Premium</h3>
+          <p class="plan-price">&#8369; &mdash; <small>to be confirmed</small></p>
+          <p class="plan-sum">Everything in Plus, plus keepsakes.</p>
+          <ul>
+            <li>Short video reel of the event</li>
+            <li>Optional AI music bed</li>
+            <li>Offline copy of the gallery</li>
+            <li>Everything in Plus</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="plans-note">
+        <strong>Payment:</strong> 50% to book your date, 50% before the gallery goes live.
+        GCash or bank transfer, with a simple receipt for both. Prices and inclusions can be
+        adjusted once we know your venue and guest count.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PERFECT FOR ================= -->
+  <section class="section" id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">05 / Perfect for</p>
+        <h2 class="reveal">Built for the events Filipinos actually throw.</h2>
+        <p class="lede">
+          If there is a handaan, there are phones out. This just gives all those photos
+          one place to land.
+        </p>
+      </div>
+
+      <div class="events">
+        <article class="event">
+          <h3><span>01</span> Weddings</h3>
+          <p>Ceremony, reception, and the after-party your photographer leaves before.</p>
+        </article>
+        <article class="event">
+          <h3><span>02</span> Birthdays &amp; debuts</h3>
+          <p>18th, 21st, 50th. The photos your titas will ask you for anyway.</p>
+        </article>
+        <article class="event">
+          <h3><span>03</span> Christenings &amp; reunions</h3>
+          <p>Binyag, family reunion, despedida. Everyone in one album by dessert.</p>
+        </article>
+        <article class="event">
+          <h3><span>04</span> Corporate events</h3>
+          <p>Launches, anniversaries and team nights, with a branded poster and a moderated feed.</p>
+        </article>
+        <article class="event event--quiet">
+          <h3><span>05</span> Memorials</h3>
+          <p>
+            Handled quietly: soft colours, no flashing animation, and nothing shown
+            until the family says so.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROMISE ================= -->
+  <section class="section" id="promise">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">06 / Our promise</p>
+        <h2 class="reveal">What we promise, and what we do not.</h2>
+        <p class="lede">
+          Free hosting and storage have limits, and those limits change. So we promise
+          things we can actually keep, in writing.
+        </p>
+      </div>
+
+      <div class="promise-note">
+        <p>
+          <strong>No &ldquo;forever&rdquo; promises.</strong> Twelve months online, a ZIP of your
+          approved photos, and an offline copy you can open without us. If this business
+          ever stops, your memories still work on your own computer.
+        </p>
+      </div>
+
+      <dl class="promise-list">
+        <div class="promise-item">
+          <dt>01</dt>
+          <dd>
+            <b>12 months online</b>
+            <p>Live for a year from your event, renewable if you want it longer.</p>
+          </dd>
+        </div>
+        <div class="promise-item">
+          <dt>02</dt>
+          <dd>
+            <b>A ZIP of every approved photo</b>
+            <p>Sent to you after the event. Yours to keep, no strings.</p>
+          </dd>
+        </div>
+        <div class="promise-item">
+          <dt>03</dt>
+          <dd>
+            <b>An offline copy</b>
+            <p>A gallery file that opens on any computer, no internet needed (Premium).</p>
+          </dd>
+        </div>
+        <div class="promise-item">
+          <dt>04</dt>
+          <dd>
+            <b>Maximum 3 revisions</b>
+            <p>Three rounds on the poster or invitation artwork, then we quote separately.</p>
+          </dd>
+        </div>
+        <div class="promise-item">
+          <dt>05</dt>
+          <dd>
+            <b>50 / 50 payment</b>
+            <p>Half to book the date, half before the gallery goes live. GCash or bank transfer.</p>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-index">07 / FAQ</p>
+        <h2 class="reveal">The questions people actually ask.</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>What if the internet at the venue is slow?</summary>
+          <div class="answer">
+            <p>
+              The upload page shrinks each photo on the phone before sending it, so a 5 MB
+              shot leaves as roughly 200 KB. That works on mobile data where venue Wi-Fi
+              usually gives up. Tell us if the signal is weak and we can bring a pocket
+              Wi-Fi for the gallery screen.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What if someone uploads something inappropriate?</summary>
+          <div class="answer">
+            <p>
+              <strong>Nothing reaches the screen until you approve it.</strong> That is the
+              default for every event, and we do not switch it off for family events. Each
+              upload is stamped with the time it arrived, and the guest can add a name.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How long is my gallery online?</summary>
+          <div class="answer">
+            <p>
+              Twelve months from your event, renewable. Before the link closes we send you
+              the ZIP, so nothing is lost when it goes offline.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I keep the photos?</summary>
+          <div class="answer">
+            <p>
+              Yes. You get a ZIP of every approved photo. Premium adds an offline copy: a
+              folder you can open on any computer, with no internet and no account. That
+              copy is yours, and it keeps working even if this website does not.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Do guests need to install an app?</summary>
+          <div class="answer">
+            <p>
+              No. They point the phone camera at the QR code, tap the link, choose photos.
+              No account, no download, works on iPhone and Android, and it does not need
+              the guest to have Facebook.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="closing" id="contact">
+    <div class="wrap closing-grid">
+      <div>
+        <h2 class="reveal">Ready to try it at your event?</h2>
+        <p>
+          Tell us the date, the venue and roughly how many guests. We will reply with a
+          package and a sample QR poster for your event.
+        </p>
+        <p class="muted-line">Burot, Tarlac City · 0981 221 6361</p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn btn-primary" href="#contact" data-link="messenger">Message us on Messenger</a>
+        <a class="btn btn-outline" href="tel:+639812216361">Call or text 0981 221 6361</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">AM</span>
+          <span>
+            <span class="foot-name">AM Graphic Services</span>
+            <span class="foot-tag">#AllowMarveelousDesign</span>
+          </span>
+        </div>
+        <p>
+          QR live photo galleries, animated invitations and printed work for events
+          around Tarlac.
+        </p>
+      </div>
+
+      <div class="foot-col">
+        <h3>Find us</h3>
+        <ul>
+          <li><a href="#contact" data-link="facebook">Facebook page</a></li>
+          <li><a href="#contact" data-link="messenger">Messenger</a></li>
+          <li><a href="tel:+639812216361">0981 221 6361</a></li>
+          <li>Burot, Tarlac City</li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#promise">Our promise</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-legal">
+      <p>
+        Guest photos are only shown publicly after the host approves them. Upload links
+        close with the gallery after twelve months.
+      </p>
+      <p>&copy; 2026 AM Graphic Services. Made in Tarlac City.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   LINKS — fill these in, nothing else needs editing here.
+   Leave a value empty ("") and the button will scroll to the contact
+   section instead of opening a broken page.
+   ===================================================================== */
+var CONFIG = {
+  messenger: "",   // e.g. "https://m.me/yourpage"
+  facebook:  "",   // e.g. "https://facebook.com/yourpage"
+  demo:      ""    // e.g. "https://demo.yoursite.ph/live"
+};
+
+(function () {
+  'use strict';
+
+  /* --- 1. Fill in real links ------------------------------------------- */
+  document.querySelectorAll('[data-link]').forEach(function (el) {
+    var url = CONFIG[el.dataset.link];
+    if (url) {
+      el.setAttribute('href', url);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    }
+  });
+
+  /* --- 2. Motion switch ------------------------------------------------ */
+  var root = document.documentElement;
+  var motionBtn = document.getElementById('motionToggle');
+
+  function labelMotion() {
+    var on = root.dataset.motion === 'on';
+    motionBtn.textContent = '';
+    var dot = document.createElement('span');
+    dot.className = 'motion-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    var text = document.createElement('span');
+    text.className = 'motion-text';
+    text.textContent = on ? 'Pause motion' : 'Play motion';
+    motionBtn.append(dot, text);
+    motionBtn.setAttribute('aria-label', on ? 'Pause motion' : 'Play motion');
+  }
+
+  if (motionBtn) {
+    labelMotion();
+    motionBtn.addEventListener('click', function () {
+      root.dataset.userChoseMotion = '1';
+      root.dataset.motion = root.dataset.motion === 'on' ? 'off' : 'on';
+      labelMotion();
+    });
+  }
+
+  /* --- 3. Demo gallery: tiles arrive when scrolled into view ----------- */
+  var wall = document.getElementById('wall');
+  if (wall) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            wall.classList.add('is-live');
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(wall);
+    } else {
+      wall.classList.add('is-live');
+    }
+  }
+
+  /* --- 4. Approve / hide demo ----------------------------------------- */
+  var tiles = document.querySelectorAll('[data-tile]');
+  var rows = document.querySelectorAll('.chip[data-row]');
+
+  rows.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var index = btn.dataset.row;
+      var showing = btn.dataset.action === 'show';
+      tiles.forEach(function (tile) {
+        if (tile.dataset.tile === index) tile.classList.toggle('is-hidden', !showing);
+      });
+      document.querySelectorAll('.chip[data-row="' + index + '"]').forEach(function (pair) {
+        pair.setAttribute(
+          'aria-pressed',
+          String(pair.dataset.action === (showing ? 'show' : 'hide'))
+        );
+      });
+    });
+  });
+
+  /* --- 5. Auto-show switch -------------------------------------------- */
+  var autoShow = document.getElementById('autoShow');
+  var autoNote = document.getElementById('autoNote');
+  if (autoShow) {
+    autoShow.addEventListener('click', function () {
+      var next = autoShow.getAttribute('aria-checked') !== 'true';
+      autoShow.setAttribute('aria-checked', String(next));
+      autoNote.textContent = next
+        ? 'On. New photos appear immediately. You can still hide any of them.'
+        : 'Off. Every photo waits for your approval before it reaches the screen.';
+    });
+  }
+})();
+</script>
+</body>
+</html>
